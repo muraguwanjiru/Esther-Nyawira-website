@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-jakarta), 'Geist Fallback';
+  --font-sans: var(--font-geist-sans), 'Geist Fallback';
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: light;
+  /* Brand palette */
+  --background: #fcf8ff; /* ultra-light purple tint canvas */
+  --foreground: #1e0230; /* secondary text dark */
+  --card: #ffffff;
+  --card-foreground: #1e0230;
+  --popover: #ffffff;
+  --popover-foreground: #1e0230;
+
+  --primary: #32034e; /* deep purple */
+  --primary-foreground: #ffffff;
+
+  --secondary: #f3e9fb;
+  --secondary-foreground: #32034e;
+
+  --muted: #f3e9fb;
+  --muted-foreground: #6b4d80;
+
+  --accent: #df018c; /* magenta */
+  --accent-foreground: #ffffff;
+
+  --gold: #f9c22e; /* core value gold */
+  --gold-foreground: #32034e;
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #ead9f6;
+  --input: #ead9f6;
+  --ring: #df018c;
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
